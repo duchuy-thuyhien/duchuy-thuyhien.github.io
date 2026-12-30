@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tạo link mời khách</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+:root{color-scheme:light;--navy:#1f4168;--ink:#17202c;--soft:#495567}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#eeeff1;color:var(--ink);font:400 20px/1.45 "EB Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+header{background:var(--navy);color:#fff;padding:30px max(5vw,18px) 26px}
+h1{margin:0 0 4px;font:400 clamp(44px,11vw,64px)/1.2 "Great Vibes",cursive}p{margin:0;max-width:60ch}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;padding:28px max(5vw,18px) 60px;max-width:1240px;margin:auto}
+label,h2{display:block;margin:0 0 8px;font-weight:600;font-size:21px}
+textarea{width:100%;min-height:300px;padding:12px 14px;border:1px solid #8395a9;border-radius:6px;background:#fff;color:var(--ink);font:inherit;resize:vertical}
+small{display:block;margin-top:6px;font-size:17px;color:var(--soft)}
+button,li a{min-height:46px;padding:8px 18px;border:1px solid var(--navy);border-radius:24px;background:none;color:var(--navy);font:inherit;font-size:18px;text-decoration:none;cursor:pointer;white-space:nowrap}
+button:hover,.chep,#all{background:var(--navy);color:#fff}button:disabled{opacity:.4}
+.chep.xong{background:#fff;color:var(--navy)}
+:focus-visible{outline:3px solid #7fa6d1;outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.top h2{margin:0}
+ul{list-style:none;margin:0;padding:0}li{padding:14px 0;border-top:1px solid #b9c3cf}
+li strong{display:block;margin-bottom:8px;overflow-wrap:anywhere}li div{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}textarea{min-height:190px}}
+</style>
+</head>
+<body>
+<header><h1>Tạo link mời khách</h1><p>Mỗi khách có một link riêng, mở ra là thấy tên mình trên thiệp.</p></header>
+<main>
+<div><label for="names">Tên khách, mỗi dòng một người</label>
+<textarea id="names" placeholder="Cô Lan&#10;Anh Tuấn và gia đình&#10;Vợ chồng bạn Nghĩa"></textarea>
+<small>Danh sách chỉ lưu trên máy này, không gửi đi đâu. Nên giữ thêm một bản trong ghi chú.</small></div>
+<div><div class="top"><h2 id="n" aria-live="polite">Chưa có khách nào</h2><button id="all" disabled>Chép tất cả</button></div><ul id="out"></ul></div>
+</main>
+<script>{
+const $=i=>document.getElementById(i),names=$('names'),goc=new URL('../',location.href.split('#')[0]).href;
+try{names.value=localStorage.getItem('khach')||''}catch{}
+const enc=s=>s.normalize('NFC').replace(/[^A-Za-z ]/g,c=>'0'+c.charCodeAt(0).toString(16).padStart(4,'0')).replace(/ /g,'-');
+const list=()=>names.value.split('\n').map(s=>s.trim().replace(/\s+/g,' ').slice(0,60)).filter(Boolean).map(s=>[s,goc+'#moi-'+enc(s)]);
+const copy=async(b,t,o)=>{try{await navigator.clipboard.writeText(t)}catch{
+  const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();const ok=document.execCommand('copy');x.remove();if(!ok){b.textContent='Không chép được';return}}
+  b.textContent='Đã chép';b.classList.add('xong');setTimeout(()=>{b.textContent=o;b.classList.remove('xong')},1600)};
+const draw=()=>{
+  const l=list();$('n').textContent=l.length?l.length+' khách':'Chưa có khách nào';$('all').disabled=!l.length;
+  $('out').replaceChildren(...l.map(([s,u])=>{
+    const li=document.createElement('li'),n=document.createElement('strong'),d=document.createElement('div'),b=document.createElement('button'),a=document.createElement('a');
+    n.textContent=s;b.className='chep';b.textContent='Chép link';b.setAttribute('aria-label','Chép link của '+s);b.onclick=()=>copy(b,u,'Chép link');
+    a.href=u;a.target='_blank';a.rel='noopener';a.textContent='Xem thử';a.setAttribute('aria-label','Xem thử thiệp của '+s);
+    d.append(b,a);li.append(n,d);return li}));
+  try{localStorage.setItem('khach',names.value)}catch{}
+};
+names.oninput=draw;draw();
+$('all').onclick=()=>copy($('all'),list().map(x=>x.join('\t')).join('\n'),'Chép tất cả');
+}</script>
+</body>
+</html>
