@@ -7,7 +7,7 @@
 <meta name="description" content="Trân trọng kính mời bạn tới dự tiệc cưới, 11:00 Chủ Nhật 17.01.2027 tại Diamond Palace, Đồng Lê, Quảng Trị.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://duchuy-thuyhien.github.io/">
-<meta property="og:image" content="https://duchuy-thuyhien.github.io/xem-truoc.jpg">
+<meta property="og:image" content="https://duchuy-thuyhien.github.io/xem-truoc-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--navy);color:var(--ink);font:400 18px/1.55 "Josefin Sans","Segoe UI",sans-serif;overflow-x:clip;text-align:center}
-h1,h2,h3,p{margin:0}p{text-wrap:balance}
+h1,h2,h3,p{margin:0}p,h2{text-wrap:balance}
 h2{font:400 clamp(46px,9vw,72px)/1.2 Ephesis,cursive;color:var(--navy)}
 section{position:relative;padding:clamp(60px,9vw,108px) max(5vw,20px);overflow:hidden}
 .num{font-family:"Playfair Display",Georgia,serif;font-variant-numeric:lining-nums}
@@ -66,6 +66,20 @@ section{position:relative;padding:clamp(60px,9vw,108px) max(5vw,20px);overflow:h
 <button class="env" id="env" aria-label="Mở phong bì"><i class="back"></i><i class="in">17</i><i class="front"></i><i class="flap"></i><i class="seal"><svg class="hy" viewBox="0 0 152 122"><use href="#hy"/></svg></i></button>
 <button class="go" id="go">Mở thiệp</button>
 </div>
+<audio id="au" src="nhac.mp3" loop preload="auto"></audio>
+<button id="mus" aria-label="Nhạc nền" aria-pressed="false"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500 20 2v13.500a3 3 0 1 1-2-2.800V6.300l-7 1.600v9.600a3 3 0 1 1-2-2.800z"/></svg></button>
+<style>
+/* Hiện dần khi kéo tới; không có script thì mọi thứ vẫn hiện */
+.js .rv{opacity:0;translate:0 34px;transition:opacity .9s var(--d,0s),translate .9s var(--d,0s) cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;translate:0 0}
+#mus{position:fixed;z-index:8;right:14px;bottom:14px;width:48px;height:48px;padding:0;border:1px solid #ffffff88;border-radius:50%;background:var(--deep);color:#fff;cursor:pointer;display:grid;place-items:center}
+#mus svg{width:22px;fill:currentColor}#mus[aria-pressed=false] .on,#mus[aria-pressed=true] .off{display:none}
+#hoa{position:fixed;inset:0;z-index:7;pointer-events:none;overflow:hidden}
+#hoa i{position:absolute;top:-40px;width:var(--s);height:var(--s);border-radius:85% 10% 85% 30%;background:linear-gradient(135deg,#fff,#cfdcea);box-shadow:0 2px 5px #14294833;animation:roi var(--t) var(--w) linear both}
+@keyframes roi{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(34px,28vh) rotate(120deg) rotateX(50deg)}50%{transform:translate(-18px,55vh) rotate(210deg) rotateY(60deg)}75%{transform:translate(30px,82vh) rotate(330deg) rotateX(40deg)}100%{transform:translate(-6px,115vh) rotate(440deg)}}
+@keyframes dap{0%,40%,100%{scale:1}10%,30%{scale:1.14}20%{scale:1.03}}
+@keyframes phim{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-1.5%)}}
+.dark .cal .on svg{animation:dap 1.8s infinite}
+</style>
 <style>
 .hero{min-height:100vh;row-gap:0;min-height:100svh;display:grid;place-content:center;justify-items:center;padding:44px 18px 60px;background:radial-gradient(circle at 30% 15%,#335d8c,var(--navy) 45%,var(--deep))}
 .hero>.bg{position:absolute;width:max(130vw,900px);left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;opacity:.06}
@@ -80,17 +94,24 @@ section{position:relative;padding:clamp(60px,9vw,108px) max(5vw,20px);overflow:h
 .names span{position:absolute;font-size:18.5cqw;line-height:1.2;white-space:nowrap;color:#0f2138}
 .names .a{left:3%;top:3%}.names .z{right:0;bottom:1%}
 .when{display:inline-block;border-top:1px solid var(--ink);padding-top:18px;font-size:21px;line-height:1.5}
+.cover{position:relative;margin:0 0 -64px;width:min(82vw,400px);aspect-ratio:4/5;border-radius:50vw 50vw 6px 6px;overflow:hidden;border:8px solid #f4f6f8;box-shadow:0 26px 50px #08142699;background:#c9d2dd}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform-origin:50% 40%;animation:phim 16s ease-in-out infinite alternate}
+.inv{display:contents}.hero .ask{order:0;z-index:1;margin-bottom:-12px}.hero .cover{order:1}.hero .main{order:2}
+@media(min-width:900px){.hero{grid-template-columns:auto auto;align-items:center;gap:clamp(28px,5vw,80px)}.inv{display:block}.cover{margin:0;width:min(34vw,420px,64vh)}.hero .main{width:min(48vw,600px)}.hero .ask{margin:0 auto -26px 20px}}
 .sp{position:absolute;width:min(46vw,250px);pointer-events:none}
-.main .sp{right:-34px;bottom:-66px;width:min(34vw,210px);transform:scaleX(-1) rotate(12deg)}
+.main .sp{right:-44px;bottom:-84px;width:min(34vw,200px);transform:scaleX(-1) rotate(12deg)}
 </style>
 <header class="hero dark" style="position:relative;overflow:hidden">
 <svg class="hy bg" viewBox="0 0 152 122" aria-hidden="true"><use href="#hy"/></svg>
+<figure class="cover"><img src="anh/01.webp" srcset="anh/01-nho.webp 600w, anh/01.webp 1133w" width="1133" height="1700" alt="Đức Huy và Thúy Hiền trong ảnh cưới" sizes="(min-width:900px) 420px, 82vw" fetchpriority="high"></figure>
+<div class="inv">
 <p class="card ask paper">Trân trọng kính mời <span id="who">bạn tới</span></p>
 <div class="card main paper" style="color:var(--ink)">
 <svg class="hy" viewBox="0 0 152 122" role="img" aria-label="Song hỷ"><use href="#hy"/></svg>
 <h1 class="names" aria-label="Đức Huy và Thúy Hiền, ngày 17"><b aria-hidden="true">17</b><span class="a" aria-hidden="true">Đức Huy</span><span class="z" aria-hidden="true">Thúy Hiền</span></h1>
 <p class="when num">11:00, Chủ Nhật 17.01.2027<br>Diamond Palace, Đồng Lê</p>
 <svg class="sp" viewBox="0 0 300 220" aria-hidden="true"><use href="#sprig"/></svg>
+</div>
 </div>
 </header>
 
@@ -101,22 +122,36 @@ section{position:relative;padding:clamp(60px,9vw,108px) max(5vw,20px);overflow:h
 .full{margin-top:22px;font-weight:300;font-size:clamp(33px,7.6vw,68px);line-height:1.15;color:var(--navy);text-transform:uppercase}
 .va{display:flex;justify-content:center;align-items:center;gap:22px;margin:14px 0 -6px;color:var(--soft)}
 .va i{font:400 44px/1.2 Ephesis,cursive;color:var(--ink)}
-.dear{max-width:600px;margin:clamp(44px,6vw,64px) auto 0}
+
 @media(max-width:460px){.fam{grid-template-columns:minmax(0,1fr);gap:34px}}
 </style>
 <section class="paper">
 <div class="fam">
-<div><h3>Nhà trai</h3>Ông Hà Sỹ Khanh<br>Bà Trần Thị Hương<address>Thôn Đồng Lào, xã Đồng Lê,<br>tỉnh Quảng Trị</address></div>
-<div><h3>Nhà gái</h3>Ông Nguyễn Xuân Hậu<br>Bà Phạm Thị Thu Hương<address>Thôn Nguyệt Ao, xã Trường Lưu,<br>tỉnh Hà Tĩnh</address></div>
+<div class="rv"><h3>Nhà trai</h3>Ông Hà Sỹ Khanh<br>Bà Trần Thị Hương<address>Thôn Đồng Lào, xã Đồng Lê,<br>tỉnh Quảng Trị</address></div>
+<div class="rv"><h3>Nhà gái</h3>Ông Nguyễn Xuân Hậu<br>Bà Phạm Thị Thu Hương<address>Thôn Nguyệt Ao, xã Trường Lưu,<br>tỉnh Hà Tĩnh</address></div>
 </div>
 <p>Trân trọng báo tin <span class="nw">lễ thành hôn</span> của con chúng tôi</p>
-<p class="full">Hà Đức Huy</p>
+<p class="full rv">Hà Đức Huy</p>
 <p class="va"><span>Trưởng nam</span><i>và</i><span>Trưởng nữ</span></p>
-<p class="full"><span class="nw">Nguyễn Thị</span> <span class="nw">Thúy Hiền</span></p>
-<p class="dear">Chúng mình rất hạnh phúc khi sắp bước sang một chương mới, và sẽ vui hơn nữa nếu có bạn cùng chia sẻ ngày đặc biệt này.</p>
+<p class="full rv"><span class="nw">Nguyễn Thị</span> <span class="nw">Thúy Hiền</span></p>
+
 </section>
 
 <style>
+.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(32px,6vw,90px);max-width:1080px;margin:auto}
+.pics{position:relative;padding:0 24% 22% 0}.pics img{display:block;width:100%;height:auto;border:8px solid #fff;box-shadow:0 18px 36px #0f203833}
+.pics img+img{position:absolute;right:0;bottom:0;width:56%}
+.dear{font:italic 400 clamp(22px,2.7vw,30px)/1.5 "Playfair Display",Georgia,serif;color:var(--navy)}
+.story{background:#d5e1ee}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="story"><div class="duo">
+<div class="pics"><img src="anh/10-nho.webp" width="600" height="900" alt="Hai bạn mặc áo dài và sơ mi bên hồ Gươm" loading="lazy" class="rv"><img src="anh/09-nho.webp" width="900" height="600" alt="Hai bạn nắm tay nhau" loading="lazy" class="rv" style="--d:.25s"></div>
+<p class="dear rv">Chúng mình rất hạnh phúc khi sắp bước sang một chương mới, và sẽ vui hơn nữa nếu có bạn cùng chia sẻ ngày đặc biệt này.</p>
+</div></section>
+
+<style>
+.dem{background:linear-gradient(#142c49cc,#1f4168e0),url(anh/08.webp) 50% 78%/cover}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center;max-width:980px;margin:auto}
 .two h3{font:400 32px/1.2 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;color:#fff}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;margin-top:18px}
@@ -129,8 +164,8 @@ section{position:relative;padding:clamp(60px,9vw,108px) max(5vw,20px);overflow:h
 .count b{display:block;font:400 clamp(38px,6vw,58px)/1.1 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:#fff}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.cal{max-width:400px;margin-inline:auto}}
 </style>
-<section class="dark"><div class="two">
-<div><h2 id="ct">Đếm ngược ngày cưới</h2>
+<section class="dark dem"><div class="two">
+<div class="rv"><h2 id="ct">Đếm ngược ngày cưới</h2>
 <div class="count" id="count"><div><b id="cd">–</b>ngày</div><div><b id="ch">–</b>giờ</div><div><b id="cm">–</b>phút</div><div><b id="cs">–</b>giây</div></div>
 <p>đến giờ vào tiệc</p></div>
 <div><h3>Tháng 1, 2027</h3><div class="cal" id="cal"></div></div>
@@ -151,30 +186,51 @@ section{position:relative;padding:clamp(60px,9vw,108px) max(5vw,20px);overflow:h
 @media(max-width:620px){.plan{grid-template-columns:minmax(0,1fr);max-width:310px;gap:30px}.plan li{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:16px;text-align:left;align-items:center}.plan li svg{width:96px;height:78px}.plan b{margin:0}}
 </style>
 <section class="paper">
-<h2>Tiệc mừng</h2>
+<h2 class="rv">Tiệc mừng</h2>
 <p>Mời bạn đến dự bữa tiệc chung vui cùng gia đình chúng mình tại</p>
-<p class="place">Diamond Palace</p>
+<p class="place rv">Diamond Palace</p>
 <p><span class="nw">Thôn Đồng Tiến,</span> <span class="nw">xã Đồng Lê,</span> <span class="nw">tỉnh Quảng Trị</span></p>
 <p><span class="nw">Chủ Nhật 17.01.2027,</span> <span class="nw">nhằm ngày 10 tháng 12 năm Bính Ngọ</span></p>
-<div class="way"><div><svg class="qr" viewBox="0 0 37 37" role="img" aria-label="Mã QR mở bản đồ Diamond Palace" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h37v37H0z"/><path fill="#142c49" d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM25 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM25 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM17 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM33 11h1v1h-1zM34 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM30 12h1v1h-1zM32 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM33 16h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM32 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM34 18h1v1h-1zM7 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM2 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM2 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM18 22h1v1h-1zM22 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM32 23h1v1h-1zM34 23h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM33 24h1v1h-1zM2 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM32 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM2 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM34 30h1v1h-1zM2 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM30 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM30 33h1v1h-1zM32 33h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM19 34h1v1h-1zM21 34h1v1h-1zM24 34h1v1h-1zM26 34h1v1h-1zM29 34h1v1h-1zM31 34h1v1h-1zM33 34h1v1h-1z"/></svg>Quét để mở bản đồ</div>
+<div class="way rv"><div><svg class="qr" viewBox="0 0 37 37" role="img" aria-label="Mã QR mở bản đồ Diamond Palace" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h37v37H0z"/><path fill="#142c49" d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM25 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM25 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM17 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM33 11h1v1h-1zM34 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM30 12h1v1h-1zM32 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM33 16h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM32 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM34 18h1v1h-1zM7 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM2 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM2 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM18 22h1v1h-1zM22 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM32 23h1v1h-1zM34 23h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM33 24h1v1h-1zM2 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM32 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM2 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM34 30h1v1h-1zM2 31h1v1h-1zM4 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM30 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM30 33h1v1h-1zM32 33h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM19 34h1v1h-1zM21 34h1v1h-1zM24 34h1v1h-1zM26 34h1v1h-1zM29 34h1v1h-1zM31 34h1v1h-1zM33 34h1v1h-1z"/></svg>Quét để mở bản đồ</div>
 <div class="btn"><a target="_blank" rel="noopener" href="https://maps.google.com/?cid=4803632461600910532">Xem chỉ đường</a><a id="gcal" target="_blank" rel="noopener" href="#">Thêm vào lịch</a></div></div>
 <hr>
-<h2>Lịch trình</h2>
+<h2 class="rv">Lịch trình</h2>
 <ul class="plan">
-<li><svg viewBox="0 0 96 84" aria-hidden="true"><circle cx="36" cy="52" r="24"/><circle cx="36" cy="52" r="19"/><circle cx="61" cy="52" r="24"/><circle cx="61" cy="52" r="19"/><path d="M27 12h18l6 7-15 13-15-13zM21 19h30M31 19l5 13 5-13"/></svg><div><b class="num">16:00</b><strong>Lễ thành hôn</strong><small>Thứ Bảy 09.01.2027<br>Tại tư gia<br><span class="nw">02 tháng 12 năm Bính Ngọ</span></small></div></li>
-<li><svg viewBox="0 0 96 84" aria-hidden="true"><path d="M22 80V40a26 26 0 0 1 52 0v40M29 80V41a19 19 0 0 1 38 0v39M12 80h72M22 58c-9-2-12-8-11-15 7 1 11 6 11 15M22 42c-8-4-10-10-7-17 7 3 9 9 7 17M31 22c-5-6-4-13 1-18 5 5 5 12-1 18M74 58c9-2 12-8 11-15-7 1-11 6-11 15M74 42c8-4 10-10 7-17-7 3-9 9-7 17M65 22c5-6 4-13-1-18-5 5-5 12 1 18"/></svg><div><b class="num">10:00</b><strong>Đón khách</strong><small>Chủ Nhật 17.01.2027<br>Tại Diamond Palace</small></div></li>
-<li><svg viewBox="0 0 96 84" aria-hidden="true"><g transform="rotate(14 34 44)"><path d="M24 14h20l-2 26a8 8 0 0 1-16 0zM34 48v24M25 73h18M25 26h18"/></g><g transform="rotate(-14 62 44)"><path d="M52 14h20l-2 26a8 8 0 0 1-16 0zM62 48v24M53 73h18M53 26h18"/></g><path d="M48 2v6M40 4l2 5M56 4l-2 5"/></svg><div><b class="num">11:00</b><strong>Vào tiệc</strong><small>Chủ Nhật 17.01.2027<br>Tại Diamond Palace</small></div></li>
+<li class="rv"><svg viewBox="0 0 96 84" aria-hidden="true"><circle cx="36" cy="52" r="24"/><circle cx="36" cy="52" r="19"/><circle cx="61" cy="52" r="24"/><circle cx="61" cy="52" r="19"/><path d="M27 12h18l6 7-15 13-15-13zM21 19h30M31 19l5 13 5-13"/></svg><div><b class="num">16:00</b><strong>Lễ thành hôn</strong><small>Thứ Bảy 09.01.2027<br>Tại tư gia<br><span class="nw">02 tháng 12 năm Bính Ngọ</span></small></div></li>
+<li class="rv"><svg viewBox="0 0 96 84" aria-hidden="true"><path d="M22 80V40a26 26 0 0 1 52 0v40M29 80V41a19 19 0 0 1 38 0v39M12 80h72M22 58c-9-2-12-8-11-15 7 1 11 6 11 15M22 42c-8-4-10-10-7-17 7 3 9 9 7 17M31 22c-5-6-4-13 1-18 5 5 5 12-1 18M74 58c9-2 12-8 11-15-7 1-11 6-11 15M74 42c8-4 10-10 7-17-7 3-9 9-7 17M65 22c5-6 4-13-1-18-5 5-5 12 1 18"/></svg><div><b class="num">10:00</b><strong>Đón khách</strong><small>Chủ Nhật 17.01.2027<br>Tại Diamond Palace</small></div></li>
+<li class="rv"><svg viewBox="0 0 96 84" aria-hidden="true"><g transform="rotate(14 34 44)"><path d="M24 14h20l-2 26a8 8 0 0 1-16 0zM34 48v24M25 73h18M25 26h18"/></g><g transform="rotate(-14 62 44)"><path d="M52 14h20l-2 26a8 8 0 0 1-16 0zM62 48v24M53 73h18M53 26h18"/></g><path d="M48 2v6M40 4l2 5M56 4l-2 5"/></svg><div><b class="num">11:00</b><strong>Vào tiệc</strong><small>Chủ Nhật 17.01.2027<br>Tại Diamond Palace</small></div></li>
 </ul>
 </section>
 
 <style>
-.end{background:radial-gradient(circle at 70% 90%,#335d8c,var(--navy) 45%,var(--deep));padding-block:clamp(90px,13vw,150px)}
+.album{background:#fff;padding-inline:0}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding:6px max(5vw,20px) 20px;scroll-padding-inline:max(5vw,20px);scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;height:min(116vw,560px);padding:0;border:0;background:#d5e1ee;cursor:zoom-in;scroll-snap-align:center;overflow:hidden}
+.strip img{display:block;height:100%;width:auto;transition:transform .7s}.strip button:hover img{transform:scale(1.04)}
+.nav{display:flex;justify-content:center;gap:14px}
+.nav button,#xem button{width:50px;height:50px;border:1px solid var(--navy);border-radius:50%;background:none;color:var(--navy);cursor:pointer;display:grid;place-items:center;padding:0}
+.nav button:hover{background:var(--navy);color:#fff}
+.nav svg,#xem svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#xem{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:#0c1a2cf5;color:#fff}
+#xem[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;animation:hien .3s}@keyframes hien{from{opacity:0}}
+#xem img{width:100%;height:100%;object-fit:contain;touch-action:pan-y pinch-zoom}
+#xem div{display:flex;justify-content:center;align-items:center;gap:18px;padding:12px}#xem button{border-color:#fff;color:#fff}#so{min-width:64px}
+</style>
+<section class="album">
+<h2 class="rv">Khoảnh khắc của chúng mình</h2>
+<div class="strip" id="strip" tabindex="0" aria-label="Album ảnh cưới, vuốt ngang để xem"><button aria-label="Xem lớn: Ảnh cưới trong phòng chụp, chú rể vest xanh navy"><img src="anh/01-nho.webp" width="600" height="900" alt="Ảnh cưới trong phòng chụp, chú rể vest xanh navy" loading="lazy" ></button><button aria-label="Xem lớn: Hai bạn hôn nhau, cô dâu giơ cao bó hoa"><img src="anh/02-nho.webp" width="600" height="900" alt="Hai bạn hôn nhau, cô dâu giơ cao bó hoa" loading="lazy" ></button><button aria-label="Xem lớn: Hai bạn cười trên nền xanh"><img src="anh/03-nho.webp" width="600" height="900" alt="Hai bạn cười trên nền xanh" loading="lazy" ></button><button aria-label="Xem lớn: Hai bạn giơ tay chữ V"><img src="anh/04-nho.webp" width="600" height="900" alt="Hai bạn giơ tay chữ V" loading="lazy" ></button><button aria-label="Xem lớn: Cô dâu che khăn voan, chú rể cầm hoa"><img src="anh/05-nho.webp" width="600" height="900" alt="Cô dâu che khăn voan, chú rể cầm hoa" loading="lazy" ></button><button aria-label="Xem lớn: Hai bạn nhìn nhau trong vườn"><img src="anh/06-nho.webp" width="600" height="900" alt="Hai bạn nhìn nhau trong vườn" loading="lazy" ></button><button aria-label="Xem lớn: Cô dâu khoe nhẫn cưới"><img src="anh/07-nho.webp" width="600" height="900" alt="Cô dâu khoe nhẫn cưới" loading="lazy" ></button><button aria-label="Xem lớn: Hai bạn dưới khăn voan trước bụi hoa trắng"><img src="anh/08-nho.webp" width="600" height="900" alt="Hai bạn dưới khăn voan trước bụi hoa trắng" loading="lazy" ></button><button aria-label="Xem lớn: Hai bạn nắm tay nhau"><img src="anh/09-nho.webp" width="900" height="600" alt="Hai bạn nắm tay nhau" loading="lazy" ></button><button aria-label="Xem lớn: Hai bạn bên hồ Gươm"><img src="anh/10-nho.webp" width="600" height="900" alt="Hai bạn bên hồ Gươm" loading="lazy" ></button><button aria-label="Xem lớn: Hai bạn bên hồ Gươm lúc hoàng hôn"><img src="anh/11-nho.webp" width="600" height="900" alt="Hai bạn bên hồ Gươm lúc hoàng hôn" loading="lazy" ></button></div>
+<div class="nav"><button id="truoc" aria-label="Ảnh trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="sau" aria-label="Ảnh sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+<dialog id="xem" aria-label="Xem ảnh lớn"><img id="lon" alt=""><div><button id="lt" aria-label="Ảnh trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="so"></span><button id="ls" aria-label="Ảnh sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button id="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></dialog>
+
+<style>
+.end{background:linear-gradient(#142c49b8,#142c49d9),url(anh/09.webp) 50% 28%/cover;padding-block:clamp(90px,13vw,150px)}
 .end h2{margin:0 0 14px}.end .hy{width:56px;margin-top:34px;color:#fff}
 .end .sp{left:-30px;bottom:-24px;width:min(36vw,250px)}.end .sp+.sp{left:auto;right:-30px;bottom:auto;top:-24px;transform:rotate(180deg)}
 </style>
 <section class="end dark">
 <svg class="sp" viewBox="0 0 300 220" aria-hidden="true"><use href="#sprig"/></svg><svg class="sp" viewBox="0 0 300 220" aria-hidden="true"><use href="#sprig"/></svg>
-<h2>Cảm ơn bạn</h2>
+<h2 class="rv">Cảm ơn bạn</h2>
 <p>Sự hiện diện của quý vị<br>là niềm vinh hạnh của gia đình chúng tôi</p>
 <svg class="hy" viewBox="0 0 152 122" aria-hidden="true"><use href="#hy"/></svg>
 </section>
@@ -190,7 +246,33 @@ const guest=()=>{
 };
 guest();addEventListener('hashchange',guest);
 const op=$('open');root.classList.add('lock');
-const go=()=>{if(op.classList.contains('opened'))return;op.classList.add('opened');root.classList.remove('lock');scrollTo(0,0);setTimeout(()=>{op.hidden=true;op.style.display='none'},1800)};
+// Nhạc chỉ phát sau khi khách chạm, vì trình duyệt chặn tự phát
+const au=$('au'),mus=$('mus'),it=matchMedia('(prefers-reduced-motion:reduce)').matches;let want=false;
+const play=()=>{want=true;au.volume=.6;au.play().catch(()=>{want=false})};
+au.onplay=()=>mus.setAttribute('aria-pressed','true');au.onpause=()=>mus.setAttribute('aria-pressed','false');
+mus.onclick=()=>{if(au.paused)play();else{want=false;au.pause()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(want)play()});
+// Cánh hoa rơi một lượt lúc mở thiệp rồi tự dọn
+const hoa=()=>{if(it)return;const d=document.createElement('div');d.id='hoa';d.setAttribute('aria-hidden','true');
+  d.innerHTML=Array.from({length:22},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;--s:${(10+Math.random()*12).toFixed(0)}px;--t:${(6+Math.random()*5).toFixed(1)}s;--w:${(Math.random()*7).toFixed(1)}s"></i>`).join('');
+  document.body.append(d);setTimeout(()=>d.remove(),19000)};
+root.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+// Album
+const strip=$('strip'),bs=[...strip.children],xem=$('xem'),lon=$('lon');let cur=0;
+const giua=()=>{const m=strip.scrollLeft+strip.clientWidth/2;return bs.reduce((b,e,i)=>Math.abs(e.offsetLeft-strip.offsetLeft+e.offsetWidth/2-m)<Math.abs(bs[b].offsetLeft-strip.offsetLeft+bs[b].offsetWidth/2-m)?i:b,0)};
+const toi=i=>{const e=bs[(i+bs.length)%bs.length];strip.scrollTo({left:e.offsetLeft-strip.offsetLeft+e.offsetWidth/2-strip.clientWidth/2,behavior:it?'auto':'smooth'})};
+const buoc=d=>{const m=strip.scrollWidth-strip.clientWidth;if(d>0&&strip.scrollLeft>=m-4)return toi(0);if(d<0&&strip.scrollLeft<=4)return toi(bs.length-1);const g=giua(),x=strip.scrollLeft;let i=g+d;while(i>=0&&i<bs.length){const e=bs[i],t=Math.min(m,Math.max(0,e.offsetLeft-strip.offsetLeft+e.offsetWidth/2-strip.clientWidth/2));if(Math.abs(t-x)>4)break;i+=d}toi(i)};
+$('truoc').onclick=()=>buoc(-1);$('sau').onclick=()=>buoc(1);
+strip.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();buoc(d)}};
+const mo=i=>{cur=(i+bs.length)%bs.length;const s=bs[cur].firstElementChild;lon.src=s.getAttribute('src').replace('-nho','');lon.alt=s.alt;$('so').textContent=`${cur+1} / ${bs.length}`};
+bs.forEach((b,i)=>b.onclick=()=>{mo(i);xem.showModal()});
+$('lt').onclick=()=>mo(cur-1);$('ls').onclick=()=>mo(cur+1);$('dong').onclick=()=>xem.close();
+xem.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d)mo(cur+d)};
+let x0=null;lon.onpointerdown=e=>{x0=e.isPrimary?e.clientX:null;e.preventDefault()};
+xem.onpointerup=e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>45)mo(cur+(d<0?1:-1))};
+const go=()=>{if(op.classList.contains('opened'))return;op.classList.add('opened');root.classList.remove('lock');scrollTo(0,0);play();hoa();setTimeout(()=>{op.hidden=true;op.style.display='none'},1800)};
 $('env').onclick=$('go').onclick=go;
 // 01.01.2027 là thứ Sáu, tuần bắt đầu từ thứ Hai
 $('cal').innerHTML=['T2','T3','T4','T5','T6','T7','CN'].map(d=>`<span class="d">${d}</span>`).join('')+'<span></span>'.repeat(4)+
